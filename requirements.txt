@@ -1,0 +1,20 @@
+numpy
+pandas
+
+scikit-learn
+scipy
+joblib
+
+matplotlib
+seaborn
+
+# Interfaz web para la demostración en vivo
+streamlit
+
+jupyter
+ipykernel
+
+# Opcional: Llama 3.1 (ej. vía Groq, Ollama o OpenAI SDK)
+# requests
+# python-dotenv
+# groq
