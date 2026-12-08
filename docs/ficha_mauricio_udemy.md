@@ -1,21 +1,20 @@
 # Ficha Técnica — Módulo de Mauricio (Etapa 2: Regresión y Rutas Udemy)
 
 ## 1. Dataset Utilizado
-- **Fuente:** Kaggle — `andrewmvd/udemy-courses` (`data/raw/udemy_courses.csv`)
-- **Dimensiones originales:** 3,678 cursos × 12 columnas (`course_id`, `course_title`, `url`, `is_paid`, `price`, `num_subscribers`, `num_reviews`, `num_lectures`, `level`, `content_duration`, `published_timestamp`, `subject`).
-- **Archivo limpio:** `data/processed/udemy_clean.csv` (**3,671 filas × 15 columnas**).
+- **Fuente:** Kaggle — `hossaingh/udemy-courses` (`data/raw/Course_info.csv`, 209,734 cursos × 20 columnas).
+- **Archivo limpio:** `data/processed/udemy_clean.csv` (**99,235 filas × 17 columnas**, ~19.9 MB).
+- **Cobertura:** **13 categorías** (*Development, IT & Software, Teaching & Academics, Business, Personal Development, Design, Lifestyle, Health & Fitness, Marketing, Finance & Accounting, Office Productivity, Music, Photography & Video*), **130 subcategorías** y cursos en **inglés (86,702)** y **español (12,533)**.
 
 ## 2. Problemas de Limpieza Resueltos
-1. **Valores nulos:** 0 valores nulos en las 12 columnas originales.
-2. **Duplicados:** Se detectaron y eliminaron **6 filas duplicadas** por `course_id`.
-3. **Registros sin contenido real:** Se eliminó **1 curso** (`course_id = 627332`) con `content_duration = 0` y `num_lectures = 0`.
-4. **Estandarización y variables derivadas:** Se convirtió `published_timestamp` a formato `datetime` UTC y se agregaron `published_year`, `is_paid_int` y `price_per_hour`.
+1. **Valores nulos y duplicados:** Se verificó deduplicación por `id` (0 duplicados) y se imputaron los nulos de `topic` usando `subcategory`.
+2. **Registros sin contenido ni actividad:** Se conservaron únicamente cursos con `content_length_min > 0`, `num_lectures > 0` y `num_reviews >= 5` para evitar cursos vacíos o sin validación real.
+3. **Filtrado de idioma y estandarización:** Se filtró a `English` y `Spanish`, se convirtió `content_length_min` a `content_duration` en horas, `published_time` a `published_year` y se calculó `price_per_hour`.
 
 ## 3. Modelo y Métricas (En progreso — Semanas 2 a 4)
-- **Modelo asignado:** `RandomForestRegressor` + Filtro de Rutas por presupuesto (`presupuesto_usd`) y nivel (`Beginner Level` → `Intermediate Level` → `All Levels`).
+- **Modelo asignado:** `RandomForestRegressor` + Filtro de Rutas por categoría/subcategoría/tema, idioma, presupuesto (`presupuesto_usd`) y calificación (`avg_rating`).
 - **Métricas (Semana 2–4):** *Pendiente de entrenamiento en Semana 2 (`src/models/udemy_route_model.py`).*
 
 ## 4. Tres Conclusiones Concretas del EDA (Semana 1)
-1. **Desbalance moderado por área y concentración en niveles iniciales:** *Web Development* (1,200 cursos) y *Business Finance* (1,195) concentran ~65% del catálogo frente a *Musical Instruments* (680) y *Graphic Design* (603). Además, *All Levels* y *Beginner Level* suman la gran mayoría de la oferta, mientras *Expert Level* es minoritario.
-2. **Asimetría positiva en precios y duraciones:** El precio promedio es de **\$66.12 USD** (mediana **\$45.00 USD**, DE **\$61.04 USD**, rango \$0–\$200 USD), y la duración promedio es de **4.10 horas** (mediana **2.00 h**, DE **6.06 h**). Existen cursos gratuitos (~8.4% del catálogo) que permiten armar rutas aun con presupuestos muy bajos.
-3. **Diferencias claras entre áreas y fuerte relación duración–lecciones:** *Web Development* presenta los cursos más extensos y costosos en promedio (**5.60 h** y **\$77.04 USD**), mientras *Musical Instruments* es el área más corta y económica (**2.85 h** y **\$49.56 USD**). `content_duration` y `num_lectures` muestran una correlación positiva alta, lo cual respalda su uso como variables clave para modelar duración y carga de estudio en el `RandomForestRegressor`.
+1. **Cobertura amplia compatible con Etapa 1:** Las 13 categorías y 130 subcategorías permiten enlazar perfiles tecnológicos (*Development*, *IT & Software*), administrativos (*Business*, *Finance & Accounting*, *Marketing*) y de docencia/salud/diseño con cursos reales en inglés y español.
+2. **Asimetría positiva en precios y duraciones:** El precio promedio es de **\$74.30 USD** (mediana **\$39.99 USD**, DE **\$94.54 USD**) y la duración promedio es de **4.84 horas** (mediana **2.47 h**, DE **7.94 h**). El **12.59%** del catálogo limpio (12,490 cursos) es gratuito, permitiendo armar rutas incluso con presupuesto \$0.
+3. **Calidad alta y variables predictoras consistentes:** La calificación promedio es de **4.29 / 5.0** (mediana **4.36**) tras filtrar cursos con al menos 5 reseñas, y `content_duration` mantiene una correlación fuerte con `num_lectures`, respaldando el entrenamiento del `RandomForestRegressor` en Semana 2.
