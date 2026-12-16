@@ -1,0 +1,21 @@
+# CODEOWNERS por módulo — Atlas AI
+
+# Agrupamiento O*NET (César)
+/notebooks/01_eda_cesar_onet.ipynb @CesarA-A
+/src/models/kmeans_archetypes.py @CesarA-A
+
+# Clasificación Career Advisor (Nicole)
+/notebooks/02_eda_nicole_career.ipynb @NMartAlb
+/src/models/career_classifier.py @NMartAlb
+
+# Regresión Salarial e Interfaz Streamlit (David)
+/notebooks/03_eda_david_salary.ipynb @DavidHerndz
+/src/models/salary_regressor.py @DavidHerndz
+/app/main_app.py @DavidHerndz
+
+# Rutas de Estudio Udemy y Documentación base (Mauricio)
+/notebooks/04_eda_mauricio_udemy.ipynb @Maurisantiagol
+/src/models/udemy_route_model.py @Maurisantiagol
+/docs/ficha_mauricio_udemy.md @Maurisantiagol
+/README.md @Maurisantiagol
+/CONTRIBUTING.md @Maurisantiagol
