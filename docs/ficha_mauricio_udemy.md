@@ -10,9 +10,19 @@
 2. **Registros sin contenido ni actividad:** Se conservaron únicamente cursos con `content_length_min > 0`, `num_lectures > 0` y `num_reviews >= 5` para evitar cursos vacíos o sin validación real.
 3. **Filtrado de idioma y estandarización:** Se filtró a `English` y `Spanish`, se convirtió `content_length_min` a `content_duration` en horas, `published_time` a `published_year` y se calculó `price_per_hour`.
 
-## 3. Modelo y Métricas (En progreso — Semanas 2 a 4)
-- **Modelo asignado:** `RandomForestRegressor` + Filtro de Rutas por categoría/subcategoría/tema, idioma, presupuesto (`presupuesto_usd`) y calificación (`avg_rating`).
-- **Métricas (Semana 2–4):** *Pendiente de entrenamiento en Semana 2 (`src/models/udemy_route_model.py`).*
+## 3. Modelo y Métricas (Semana 2 — v1)
+- **Script:** `src/models/udemy_route_model.py` (`train_test_split` 80/20 con `random_state=42`: 79,388 train / 19,847 test).
+- **Target:** `content_duration` (horas).
+- **Variables predictoras (9):** `price`, `is_paid_int`, `avg_rating`, `num_reviews`, `num_subscribers`, `published_year`, `category`, `language`, `subcategory` (One-Hot Encoding ajustado únicamente sobre train).
+- **Variables excluidas por fuga de datos:** `num_lectures` y `price_per_hour`.
+- **Resultados vs. Baseline (Mediana):**
+
+| Modelo | RMSE (h) | MAE (h) | R² |
+|---|---:|---:|---:|
+| Baseline (Mediana) | 8.4685 | 3.4377 | -0.0794 |
+| **Random Forest Regressor v1** | **7.1829** | **3.1977** | **0.2234** |
+
+- **Filtro de rutas y ranking:** `recomendar_ruta_udemy()` filtra por categoría (mapeo provisional carrera → categoría Udemy), presupuesto máximo (`price`), plazo acumulado (`content_duration`), idioma (`English`/`Spanish`) y nivel opcional, ordenando por un score compuesto de calidad (rating bayesiano + popularidad en reseñas y suscriptores) con respaldo controlado cuando no hay coincidencias.
 
 ## 4. Tres Conclusiones Concretas del EDA (Semana 1)
 1. **Cobertura amplia compatible con Etapa 1:** Las 13 categorías y 130 subcategorías permiten enlazar perfiles tecnológicos (*Development*, *IT & Software*), administrativos (*Business*, *Finance & Accounting*, *Marketing*) y de docencia/salud/diseño con cursos reales en inglés y español.
